@@ -211,13 +211,13 @@ class InstagramService {
         const reelConfig = reelConfigService.getReelConfig(comment.media.id);
         if (reelConfig) {
           // Reply to the comment
-          await this.replyToComment(comment.id, reelConfig.reelAutoReply);
+          await this.replyToComment(comment.id, reelConfig.autoReply);
           logger.info('Replied to comment successfully', { commentId: comment.id });
 
           // Try to send a DM if we have the commenter's ID
           if (comment.from && comment.from.id) {
             try {
-              await this.sendDirectMessage(comment.from.id, reelConfig.dmAutoReply);
+              await this.sendDirectMessage(comment.from.id, 'Thanks for commenting! I noticed your comment and wanted to reach out directly.');
               logger.info('Sent DM to commenter', { commenterId: comment.from.id });
             } catch (dmError) {
               logger.error('Failed to send DM to commenter:', dmError.response?.data || dmError.message);
